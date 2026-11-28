@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escola e Inclusão | Família Presente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --roxo: #7B2CBF;
+      --azul-neon: #00D4FF;
+      --rosa: #FF2E63;
+      --laranja: #FF6B00;
+      --amarelo: #FFD166;
+      --roxo-escuro: #240046;
+      --azul-escuro: #10002B;
+      --branco: #FFFFFF;
+      --cinza: #E0E0E0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--azul-escuro);
+      color: var(--branco);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Animações */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+      50% { box-shadow: 0 0 35px rgba(0, 212, 255, 0.6); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(16, 0, 43, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(123, 44, 191, 0.35);
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--azul-neon), var(--rosa));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .btn-voltar {
+      color: var(--cinza);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .btn-voltar:hover {
+      color: var(--azul-neon);
+    }
+
+    /* Hero da página */
+    .page-hero {
+      padding: 140px 5% 80px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 30%, rgba(123, 44, 191, 0.3) 0%, transparent 60%);
+      animation: fadeUp 0.8s ease-out;
+    }
+
+    .page-hero .tag {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.15);
+      border: 1px solid var(--azul-neon);
+      color: var(--azul-neon);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .page-hero h1 span {
+      background: linear-gradient(90deg, var(--azul-neon), var(--rosa));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hero p {
+      font-size: 1.2rem;
+      color: var(--cinza);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Conteúdo principal */
+    .conteudo {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 5% 100px;
+    }
+
+    .bloco {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(123, 44, 191, 0.25);
+      border-radius: 20px;
+      padding: 40px 36px;
+      margin-bottom: 30px;
+      animation: fadeUp 0.7s ease-out;
+      transition: all 0.35s;
+    }
+
+    .bloco:hover {
+      border-color: rgba(0, 212, 255, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .bloco h2 {
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bloco h2 .num {
+      background: linear-gradient(135deg, var(--roxo), var(--rosa));
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .bloco p, .bloco li {
+      color: var(--cinza);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .bloco ul {
+      padding-left: 22px;
+      margin: 16px 0;
+    }
+
+    .bloco li {
+      margin-bottom: 10px;
+    }
+
+    .destaque {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.12), rgba(123, 44, 191, 0.12));
+      border-left: 4px solid var(--azul-neon);
+      padding: 18px 22px;
+      border-radius: 0 12px 12px 0;
+      margin: 24px 0;
+      font-size: 1.05rem;
+    }
+
+    .alerta {
+      background: linear-gradient(135deg, rgba(255, 46, 99, 0.12), rgba(255, 107, 0, 0.1));
+      border-left: 4px solid var(--rosa);
+      padding: 18px 22px;
+      border-radius: 0 12px 12px 0;
+      margin: 24px 0;
+    }
+
+    /* Botões de ação */
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--roxo), var(--rosa));
+      color: white;
+      box-shadow: 0 6px 25px rgba(123, 44, 191, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(123, 44, 191, 0.6);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--azul-neon);
+      border: 2px solid rgba(0, 212, 255, 0.4);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--azul-neon);
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 36px;
+      margin-bottom: 14px;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, var(--roxo), var(--azul-neon));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* CTA final */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(123, 44, 191, 0.25), rgba(0, 212, 255, 0.15));
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 24px;
+      padding: 50px 40px;
+      text-align: center;
+      margin-top: 50px;
+      animation: pulse-glow 4s infinite;
+    }
+
+    .cta-box h3 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .cta-box p {
+      color: var(--cinza);
+      margin-bottom: 28px;
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 5%;
+      text-align: center;
+      background: #0a001a;
+      border-top: 1px solid rgba(123, 44, 191, 0.2);
+      font-size: 0.9rem;
+      color: var(--cinza);
+    }
+
+    @media (max-width: 600px) {
+      .bloco {
+        padding: 28px 22px;
+      }
+      .page-hero {
+        padding-top: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Família Presente</a>
+    <a href="index.html" class="btn-voltar">← Voltar para o início</a>
+  </header>
+
+  <section class="page-hero">
+    <div class="tag">Roteiro prático</div>
+    <h1>Escola e <span>Inclusão</span></h1>
+    <p>O que fazer quando a escola nega vaga, não oferece apoio ou dificulta a inclusão da criança com deficiência.</p>
+  </section>
+
+  <div class="conteudo">
+
+    <!-- Bloco 1 -->
+    <div class="bloco">
+      <h2><span class="num">1</span> O que a lei garante</h2>
+      <p>A Lei Brasileira de Inclusão (Lei nº 13.146/2015) e a legislação educacional garantem que nenhuma escola — pública ou particular — pode negar matrícula por motivo de deficiência.</p>
+      <div class="destaque">
+        A escola deve receber a criança e oferecer as adaptações necessárias. Dizer que “não tem estrutura” ou “não tem profissional” não é justificativa legal.
+      </div>
+    </div>
+
+    <!-- Bloco 2 -->
+    <div class="bloco">
+      <h2><span class="num">2</span> O que fazer se a escola negar a vaga</h2>
+      <ul class="checklist">
+        <li>Faça o pedido de matrícula por escrito (pode ser um e-mail ou documento simples)</li>
+        <li>Peça o protocolo ou confirmação de recebimento</li>
+        <li>Guarde cópia de tudo</li>
+        <li>Procure a Secretaria Municipal de Educação</li>
+        <li>Se necessário, registre no Ministério Público ou Defensoria Pública</li>
+      </ul>
+      <div class="alerta">
+        <strong>Importante:</strong> Nunca aceite apenas uma resposta verbal. Tudo precisa estar documentado.
+      </div>
+    </div>
+
+    <!-- Bloco 3 -->
+    <div class="bloco">
+      <h2><span class="num">3</span> Atendimento Educacional Especializado (AEE)</h2>
+      <p>O AEE é um serviço complementar à escola regular. Ele não substitui a sala de aula comum.</p>
+      <p>O Plano Educacional Individualizado (PEI) é o documento que organiza as adaptações, recursos e apoios que a criança precisa.</p>
+      <p>Peça à escola:</p>
+      <ul>
+        <li>Que elabore o PEI junto com a família</li>
+        <li>Que indique o horário e local do AEE</li>
+        <li>Que registre as adaptações necessárias</li>
+      </ul>
+    </div>
+
+    <!-- Bloco 4 -->
+    <div class="bloco">
+      <h2><span class="num">4</span> Escola particular também é obrigada?</h2>
+      <p>Sim. Escolas privadas:</p>
+      <ul class="checklist">
+        <li>Não podem negar matrícula por deficiência</li>
+        <li>Não podem cobrar valores extras por causa da deficiência</li>
+        <li>Devem oferecer as adaptações razoáveis</li>
+      </ul>
+    </div>
+
+    <!-- Bloco 5 -->
+    <div class="bloco">
+      <h2><span class="num">5</span> Documentos úteis para reunir</h2>
+      <ul class="checklist">
+        <li>Laudos médicos e relatórios terapêuticos atualizados</li>
+        <li>Documento de identidade da criança e dos responsáveis</li>
+        <li>Comprovante de residência</li>
+        <li>Histórico escolar (se houver)</li>
+        <li>Qualquer comunicação anterior com a escola</li>
+      </ul>
+    </div>
+
+    <!-- Bloco 6 -->
+    <div class="bloco">
+      <h2><span class="num">6</span> Para onde recorrer</h2>
+      <ul>
+        <li><strong>Secretaria Municipal de Educação</strong> – primeiro caminho</li>
+        <li><strong>Conselho Tutelar</strong> – em casos de negação grave</li>
+        <li><strong>Ministério Público</strong> – quando os direitos não são respeitados</li>
+        <li><strong>Defensoria Pública</strong> – orientação jurídica gratuita</li>
+        <li><strong>Disque 100</strong> – denúncia de violação de direitos</li>
+      </ul>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-box">
+      <h3>Precisa de um modelo de requerimento?</h3>
+      <p>Posso criar um modelo pronto de pedido de matrícula e de solicitação de AEE/PEI para você usar.</p>
+      <div class="acoes" style="justify-content: center;">
+        <a href="#" class="btn btn-primary">Quero o modelo de requerimento</a>
+        <a href="index.html" class="btn btn-outline">Voltar ao início</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2025 Família Presente — Lagoa Santa, MG</p>
+    <p style="margin-top: 8px; font-size: 0.85rem;">Conteúdo educativo. Não substitui orientação jurídica.</p>
+  </footer>
+
+</body>
+</html>

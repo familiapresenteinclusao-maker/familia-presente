@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Família Presente | Do papel para a prática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --roxo: #7B2CBF;
+      --azul-neon: #00D4FF;
+      --rosa: #FF2E63;
+      --laranja: #FF6B00;
+      --amarelo: #FFD166;
+      --roxo-escuro: #240046;
+      --azul-escuro: #10002B;
+      --branco: #FFFFFF;
+      --cinza: #E0E0E0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--azul-escuro);
+      color: var(--branco);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(16, 0, 43, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(123, 44, 191, 0.3);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--azul-neon), var(--rosa));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: var(--cinza);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--azul-neon);
+    }
+
+    .btn-header {
+      background: linear-gradient(135deg, var(--roxo), var(--rosa));
+      color: white;
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(123, 44, 191, 0.5);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      background: radial-gradient(ellipse at 70% 50%, rgba(123, 44, 191, 0.25) 0%, transparent 60%),
+                  radial-gradient(ellipse at 30% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                  var(--azul-escuro);
+    }
+
+    .hero-content {
+      max-width: 650px;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(123, 44, 191, 0.3);
+      border: 1px solid var(--roxo);
+      color: var(--azul-neon);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--azul-neon), var(--rosa), var(--laranja));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--cinza);
+      margin-bottom: 40px;
+      max-width: 520px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--roxo), var(--rosa));
+      color: white;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: all 0.3s;
+      box-shadow: 0 8px 30px rgba(123, 44, 191, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(123, 44, 191, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      border: 2px solid rgba(255,255,255,0.25);
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--azul-neon);
+      color: var(--azul-neon);
+    }
+
+    /* ===== MÉTODO ===== */
+    .metodo {
+      padding: 100px 5%;
+      background: var(--roxo-escuro);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--cinza);
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .metodo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .metodo-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(123, 44, 191, 0.3);
+      border-radius: 20px;
+      padding: 40px 30px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metodo-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--azul-neon);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .metodo-card .numero {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--azul-neon), var(--rosa));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .metodo-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .metodo-card p {
+      color: var(--cinza);
+      font-size: 1rem;
+    }
+
+    /* ===== ASSUNTOS ===== */
+    .assuntos {
+      padding: 100px 5%;
+    }
+
+    .assuntos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .assunto-card {
+      background: linear-gradient(145deg, rgba(123,44,191,0.15), rgba(0,212,255,0.08));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 36px 24px;
+      text-align: center;
+      text-decoration: none;
+      color: white;
+      transition: all 0.3s;
+    }
+
+    .assunto-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--azul-neon);
+      box-shadow: 0 15px 35px rgba(0,212,255,0.15);
+    }
+
+    .assunto-card .icone {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .assunto-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .assunto-card p {
+      font-size: 0.9rem;
+      color: var(--cinza);
+    }
+
+    /* ===== SOBRE ===== */
+    .sobre {
+      padding: 100px 5%;
+      background: var(--roxo-escuro);
+    }
+
+    .sobre-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .sobre-texto h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .sobre-texto p {
+      color: var(--cinza);
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .sobre-texto .destaque {
+      color: var(--azul-neon);
+      font-weight: 600;
+    }
+
+    /* ===== CTA FINAL ===== */
+    .cta-final {
+      padding: 100px 5%;
+      text-align: center;
+      background: radial-gradient(ellipse at center, rgba(123,44,191,0.3) 0%, transparent 70%);
+    }
+
+    .cta-final h2 {
+      font-size: 2.6rem;
+      margin-bottom: 20px;
+    }
+
+    .cta-final p {
+      color: var(--cinza);
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      max-width: 550px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 50px 5%;
+      background: #0a001a;
+      border-top: 1px solid rgba(123,44,191,0.2);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--cinza);
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: var(--azul-neon);
+      text-decoration: none;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      .sobre-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Família Presente</div>
+    <nav>
+      <a href="#metodo">Método</a>
+      <a href="#assuntos">Assuntos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#assuntos" class="btn-header">Começar agora</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Lagoa Santa • MG • Brasil</div>
+      <h1>Sua família<br><span>não está sozinha</span></h1>
+      <p>Informação clara e acolhedora para transformar direitos em caminhos possíveis. Sem juridiquês. Sem promessas vazias.</p>
+      <div class="hero-buttons">
+        <a href="#assuntos" class="btn-primary">Por onde começo?</a>
+        <a href="#metodo" class="btn-secondary">Conhecer o método</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="metodo" id="metodo">
+    <div class="section-header">
+      <h2>Três perguntas.<br>Um próximo passo.</h2>
+      <p>Um método simples criado por quem vive a realidade das famílias atípicas.</p>
+    </div>
+
+    <div class="metodo-grid">
+      <div class="metodo-card">
+        <div class="numero">01</div>
+        <h3>O que está acontecendo?</h3>
+        <p>Identifique a necessidade, organize os fatos e defina prioridades com clareza.</p>
+      </div>
+      <div class="metodo-card">
+        <div class="numero">02</div>
+        <h3>Onde buscar solução?</h3>
+        <p>Encontre o órgão certo: escola, UBS, CRAS, INSS ou canais de denúncia.</p>
+      </div>
+      <div class="metodo-card">
+        <div class="numero">03</div>
+        <h3>Como formalizar?</h3>
+        <p>Organize documentos, registre o pedido e acompanhe pelos canais oficiais.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSUNTOS -->
+  <section class="assuntos" id="assuntos">
+    <div class="section-header">
+      <h2>Do que você precisa hoje?</h2>
+      <p>Escolha o assunto. O roteiro aparece sem cadastro e sem guardar seus dados.</p>
+    </div>
+
+    <div class="assuntos-grid">
+      <a href="#" class="assunto-card">
+        <div class="icone">🏫</div>
+        <h3>Escola</h3>
+        <p>Matrícula, inclusão e adaptações</p>
+      </a>
+      <a href="#" class="assunto-card">
+        <div class="icone">💰</div>
+        <h3>BPC / Benefícios</h3>
+        <p>Como solicitar e recorrer</p>
+      </a>
+      <a href="#" class="assunto-card">
+        <div class="icone">🏥</div>
+        <h3>Saúde</h3>
+        <p>SUS, terapias e equipamentos</p>
+      </a>
+      <a href="#" class="assunto-card">
+        <div class="icone">🚌</div>
+        <h3>Transporte</h3>
+        <p>Passe livre e direitos</p>
+      </a>
+      <a href="#" class="assunto-card">
+        <div class="icone">🛡️</div>
+        <h3>Denúncia</h3>
+        <p>Quando direitos são violados</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="sobre" id="sobre">
+    <div class="sobre-content">
+      <div>
+        <h2>Olá, eu sou<br>Tamires Moreira</h2>
+      </div>
+      <div class="sobre-texto">
+        <p>Minha história com a inclusão não começou em um curso. Começou dentro de casa, como mãe de uma criança com paralisia cerebral.</p>
+        <p>O <span class="destaque">Família Presente</span> nasceu da necessidade real de transformar direitos que existem no papel em caminhos possíveis no dia a dia.</p>
+        <p>Aqui você encontra orientação clara, fontes oficiais e um método simples — sem juridiquês e sem prometer o que não podemos garantir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <h2>A família não precisa<br>decorar todas as leis.</h2>
+    <p>Precisa identificar a demanda, encontrar o caminho certo e documentar sua busca por direitos.</p>
+    <a href="#assuntos" class="btn-primary">Começar agora</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Família Presente — Lagoa Santa, MG</p>
+    <p style="margin-top: 8px; font-size: 0.85rem;">
+      Conteúdo educativo. Não substitui orientação jurídica, médica ou psicológica.
+    </p>
+  </footer>
+
+</body>
+</html>
