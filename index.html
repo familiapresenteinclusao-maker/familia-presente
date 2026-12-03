@@ -3,497 +3,723 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Família Presente | Do papel para a prática</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Família Presente — Do Papel para a Prática</title>
+  <meta name="description" content="Informação clara e acessível para famílias de pessoas com deficiência. Direitos, leis, roteiros práticos e canais de ajuda — sem juridiquês.">
+  <meta name="theme-color" content="#0f172a">
   <style>
     :root {
-      --roxo: #7B2CBF;
-      --azul-neon: #00D4FF;
-      --rosa: #FF2E63;
-      --laranja: #FF6B00;
-      --amarelo: #FFD166;
-      --roxo-escuro: #240046;
-      --azul-escuro: #10002B;
-      --branco: #FFFFFF;
-      --cinza: #E0E0E0;
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #22d3ee;
+      --accent-dark: #0891b2;
+      --accent-soft: rgba(34, 211, 238, 0.12);
+      --warning-bg: rgba(251, 191, 36, 0.1);
+      --warning-border: rgba(251, 191, 36, 0.35);
+      --warning-text: #fde68a;
+      --radius: 12px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --shadow: 0 4px 24px rgba(0,0,0,0.28);
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--azul-escuro);
-      color: var(--branco);
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 1.0625rem;
     }
-
-    /* ===== HEADER ===== */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; top: -100px; left: 1rem;
+      background: var(--accent); color: #0f172a;
+      padding: 0.75rem 1.25rem; border-radius: var(--radius);
+      font-weight: 700; z-index: 1000;
+    }
+    .skip-link:focus { top: 1rem; }
     header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 18px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(16, 0, 43, 0.85);
+      background: rgba(15, 23, 42, 0.93);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(123, 44, 191, 0.3);
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid var(--bg-soft);
     }
-
+    .header-inner {
+      max-width: 1120px; margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
     .logo {
-      font-size: 1.4rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, var(--azul-neon), var(--rosa));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-weight: 700; font-size: 1.2rem; color: var(--text); text-decoration: none; white-space: nowrap;
     }
-
-    nav {
-      display: flex;
-      gap: 28px;
+    .logo span { color: var(--accent); }
+    .nav-desktop ul { display: flex; list-style: none; gap: 1.3rem; flex-wrap: wrap; }
+    .nav-desktop a { color: var(--text-muted); font-size: 0.93rem; font-weight: 500; }
+    .nav-desktop a:hover, .nav-desktop a:focus { color: var(--accent); }
+    .header-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .btn-icon {
+      background: var(--bg-soft); border: none; color: var(--text);
+      padding: 0.45rem 0.8rem; border-radius: 8px; cursor: pointer;
+      font-size: 0.88rem; font-weight: 500;
     }
-
-    nav a {
-      color: var(--cinza);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.3s;
+    .btn-icon:hover { background: var(--accent-dark); }
+    .btn-icon[aria-pressed="true"] { background: var(--accent); color: #0f172a; }
+    .btn-menu {
+      display: none; background: var(--bg-soft); border: none; color: var(--text);
+      width: 42px; height: 42px; border-radius: 8px; cursor: pointer; font-size: 1.25rem;
     }
-
-    nav a:hover {
-      color: var(--azul-neon);
+    .nav-mobile {
+      display: none; background: var(--bg-card); border-bottom: 1px solid var(--bg-soft);
+      padding: 0.6rem 1.25rem 1rem;
     }
-
-    .btn-header {
-      background: linear-gradient(135deg, var(--roxo), var(--rosa));
-      color: white;
-      padding: 10px 22px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: transform 0.3s, box-shadow 0.3s;
+    .nav-mobile.open { display: block; }
+    .nav-mobile ul { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+    .nav-mobile a {
+      display: block; padding: 0.7rem 0.9rem; color: var(--text);
+      border-radius: 8px; font-weight: 500;
     }
-
-    .btn-header:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(123, 44, 191, 0.5);
+    .nav-mobile a:hover, .nav-mobile a:focus {
+      background: var(--bg-soft); color: var(--accent); text-decoration: none;
     }
-
-    /* ===== HERO ===== */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 120px 5% 80px;
-      position: relative;
-      background: radial-gradient(ellipse at 70% 50%, rgba(123, 44, 191, 0.25) 0%, transparent 60%),
-                  radial-gradient(ellipse at 30% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
-                  var(--azul-escuro);
+      max-width: 1120px; margin: 0 auto;
+      padding: 3.4rem 1.25rem 2.8rem;
+      display: grid; gap: 2.4rem;
     }
-
-    .hero-content {
-      max-width: 650px;
-      z-index: 2;
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1.2fr 0.8fr; align-items: center; }
     }
-
-    .hero-tag {
-      display: inline-block;
-      background: rgba(123, 44, 191, 0.3);
-      border: 1px solid var(--roxo);
-      color: var(--azul-neon);
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 24px;
-    }
-
     .hero h1 {
-      font-size: clamp(2.8rem, 6vw, 4.2rem);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 24px;
+      font-size: clamp(2.25rem, 5.2vw, 3.25rem);
+      line-height: 1.12; margin-bottom: 0.9rem; letter-spacing: -0.02em;
     }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--azul-neon), var(--rosa), var(--laranja));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-lead {
+      color: var(--text-muted); font-size: 1.12rem; margin-bottom: 1.6rem; max-width: 40ch;
     }
-
-    .hero p {
-      font-size: 1.2rem;
-      color: var(--cinza);
-      margin-bottom: 40px;
-      max-width: 520px;
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.78rem 1.35rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.98rem; border: none; cursor: pointer;
+      text-decoration: none; transition: transform 0.15s, background 0.15s;
     }
-
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--roxo), var(--rosa));
-      color: white;
-      padding: 16px 32px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.05rem;
-      transition: all 0.3s;
-      box-shadow: 0 8px 30px rgba(123, 44, 191, 0.4);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px rgba(123, 44, 191, 0.6);
-    }
-
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: #67e8f9; }
     .btn-secondary {
-      background: transparent;
-      color: white;
-      padding: 16px 32px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.05rem;
-      border: 2px solid rgba(255,255,255,0.25);
-      transition: all 0.3s;
+      background: transparent; color: var(--text); border: 1px solid var(--bg-soft);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-card {
+      background: linear-gradient(160deg, #1e293b, #0f172a);
+      border: 1px solid var(--bg-soft); border-radius: 16px;
+      padding: 0; box-shadow: var(--shadow); overflow: hidden;
+    }
+    .hero-card img {
+      width: 100%; height: auto; display: block;
+      border-radius: 16px 16px 0 0;
+    }
+    .hero-card-body { padding: 1.3rem 1.5rem 1.5rem; }
+    .hero-card strong { display: block; font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .hero-card p { color: var(--text-muted); font-size: 0.97rem; margin-top: 0.45rem; }
+
+    /* Galeria visual */
+    .visual-grid {
+      display: grid; gap: 1.2rem;
+    }
+    @media (min-width: 700px) {
+      .visual-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .visual-card {
+      background: var(--bg-card); border: 1px solid var(--bg-soft);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .visual-card img {
+      width: 100%; height: auto; display: block;
+    }
+    .visual-card figcaption {
+      padding: 0.9rem 1.1rem; color: var(--text-muted); font-size: 0.92rem;
+    }
+    section {
+      max-width: 1120px; margin: 0 auto; padding: 3rem 1.25rem;
+    }
+    section h2 {
+      font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+      margin-bottom: 0.55rem; letter-spacing: -0.015em;
+    }
+    .lead {
+      color: var(--text-muted); margin-bottom: 1.9rem; max-width: 60ch; font-size: 1.04rem;
+    }
+    .cards { display: grid; gap: 1.2rem; }
+    @media (min-width: 700px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .cards.three { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--bg-soft);
+      border-radius: var(--radius); padding: 1.35rem 1.45rem;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--accent-dark); }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--accent); }
+    .card p, .card li { color: var(--text-muted); font-size: 0.97rem; }
+    .card ul { margin: 0.65rem 0 0 1.1rem; }
+    .card li { margin-bottom: 0.28rem; }
+    .lei {
+      background: var(--bg-card); border: 1px solid var(--bg-soft);
+      border-radius: var(--radius); padding: 1.55rem 1.65rem; margin-bottom: 1.25rem;
+    }
+    .lei h3 { font-size: 1.25rem; margin-bottom: 0.15rem; }
+    .lei-num { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.85rem; }
+    .lei p, .lei li { color: var(--text-muted); }
+    .lei ul { margin: 0.5rem 0 0.8rem 1.15rem; }
+    .lei li { margin-bottom: 0.28rem; }
+    .destaque {
+      background: var(--accent-soft); border-left: 4px solid var(--accent);
+      padding: 0.75rem 1.05rem; margin: 0.95rem 0;
+      border-radius: 0 8px 8px 0; color: var(--text); font-weight: 500;
+    }
+    .lei a {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      margin-top: 0.35rem; font-weight: 500;
+    }
+    .lei a::after { content: "↗"; font-size: 0.85em; opacity: 0.8; }
+    .roteiro {
+      background: var(--bg-card); border: 1px solid var(--bg-soft);
+      border-radius: var(--radius); padding: 1.4rem 1.5rem; margin-bottom: 1.1rem;
+    }
+    .roteiro h3 { color: var(--accent); font-size: 1.12rem; margin-bottom: 0.5rem; }
+    .roteiro ol { margin: 0.5rem 0 0 1.25rem; color: var(--text-muted); }
+    .roteiro li { margin-bottom: 0.4rem; }
+    .canal-num {
+      font-size: 1.45rem; font-weight: 700; color: var(--accent);
+      margin: 0.25rem 0 0.45rem;
+    }
+    .aviso {
+      background: var(--warning-bg); border: 1px solid var(--warning-border);
+      border-radius: var(--radius); padding: 1.1rem 1.3rem;
+      margin-top: 1.8rem; color: var(--warning-text); font-size: 0.95rem;
+    }
+    footer {
+      border-top: 1px solid var(--bg-soft); margin-top: 1.5rem;
+      padding: 2.4rem 1.25rem; text-align: center;
+      color: var(--text-muted); font-size: 0.92rem;
+    }
+    footer strong { color: var(--text); }
+    .footer-links {
+      margin-top: 1rem; display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 1.2rem;
+    }
+    body.texto-maior { font-size: 1.28rem; }
+    body.texto-maior .hero h1 { font-size: clamp(2.55rem, 5.5vw, 3.65rem); }
+    body.alto-contraste {
+      --bg: #000; --bg-card: #111; --bg-soft: #333;
+      --text: #fff; --text-muted: #eee; --accent: #0ff;
+    }
+    @media (max-width: 700px) {
+      .nav-desktop { display: none; }
+      .btn-menu { display: inline-flex; align-items: center; justify-content: center; }
     }
 
-    .btn-secondary:hover {
-      border-color: var(--azul-neon);
-      color: var(--azul-neon);
+    /* ===== Assistente Gabriel ===== */
+    .gabriel-btn {
+      position: fixed; bottom: 1.4rem; right: 1.4rem; z-index: 900;
+      width: 68px; height: 68px; border-radius: 50%;
+      border: 3px solid var(--accent); background: var(--bg-card);
+      cursor: pointer; padding: 0; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+    }
+    .gabriel-btn:hover { transform: scale(1.08); }
+    .gabriel-btn img { width: 100%; height: 100%; object-fit: cover; }
+    .gabriel-btn .badge {
+      position: absolute; top: -2px; right: -2px;
+      background: var(--accent); color: #0f172a;
+      font-size: 0.7rem; font-weight: 700;
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
     }
 
-    /* ===== MÉTODO ===== */
-    .metodo {
-      padding: 100px 5%;
-      background: var(--roxo-escuro);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .section-header h2 {
-      font-size: 2.4rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .section-header p {
-      color: var(--cinza);
-      font-size: 1.15rem;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .metodo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .metodo-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(123, 44, 191, 0.3);
-      border-radius: 20px;
-      padding: 40px 30px;
-      transition: all 0.3s;
-      position: relative;
+    .gabriel-panel {
+      position: fixed; bottom: 5.8rem; right: 1.4rem; z-index: 900;
+      width: min(360px, calc(100vw - 2rem));
+      max-height: 480px;
+      background: var(--bg-card);
+      border: 1px solid var(--bg-soft);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: none; flex-direction: column;
       overflow: hidden;
     }
+    .gabriel-panel.open { display: flex; }
 
-    .metodo-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--azul-neon);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    .gabriel-header {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.9rem 1rem;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-bottom: 1px solid var(--bg-soft);
+    }
+    .gabriel-header img {
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--accent);
+    }
+    .gabriel-header strong { font-size: 0.98rem; display: block; }
+    .gabriel-header span { font-size: 0.8rem; color: var(--text-muted); }
+    .gabriel-close {
+      margin-left: auto; background: none; border: none;
+      color: var(--text-muted); font-size: 1.3rem; cursor: pointer;
+      padding: 0.2rem 0.4rem;
     }
 
-    .metodo-card .numero {
-      font-size: 3.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--azul-neon), var(--rosa));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1;
-      margin-bottom: 20px;
+    .gabriel-messages {
+      flex: 1; overflow-y: auto; padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.7rem;
+    }
+    .msg {
+      max-width: 90%; padding: 0.7rem 0.95rem;
+      border-radius: 12px; font-size: 0.92rem; line-height: 1.45;
+    }
+    .msg-bot {
+      background: var(--bg-soft); color: var(--text);
+      align-self: flex-start; border-bottom-left-radius: 4px;
+    }
+    .msg-user {
+      background: var(--accent); color: #0f172a;
+      align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 500;
     }
 
-    .metodo-card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 12px;
+    .gabriel-options {
+      padding: 0.6rem 0.8rem 0.9rem;
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      border-top: 1px solid var(--bg-soft);
     }
-
-    .metodo-card p {
-      color: var(--cinza);
-      font-size: 1rem;
+    .gabriel-options button {
+      background: var(--bg); border: 1px solid var(--bg-soft);
+      color: var(--text); padding: 0.45rem 0.75rem;
+      border-radius: 999px; font-size: 0.82rem; cursor: pointer;
     }
-
-    /* ===== ASSUNTOS ===== */
-    .assuntos {
-      padding: 100px 5%;
-    }
-
-    .assuntos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .assunto-card {
-      background: linear-gradient(145deg, rgba(123,44,191,0.15), rgba(0,212,255,0.08));
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 18px;
-      padding: 36px 24px;
-      text-align: center;
-      text-decoration: none;
-      color: white;
-      transition: all 0.3s;
-    }
-
-    .assunto-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--azul-neon);
-      box-shadow: 0 15px 35px rgba(0,212,255,0.15);
-    }
-
-    .assunto-card .icone {
-      font-size: 2.4rem;
-      margin-bottom: 16px;
-    }
-
-    .assunto-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-    }
-
-    .assunto-card p {
-      font-size: 0.9rem;
-      color: var(--cinza);
-    }
-
-    /* ===== SOBRE ===== */
-    .sobre {
-      padding: 100px 5%;
-      background: var(--roxo-escuro);
-    }
-
-    .sobre-content {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 50px;
-      align-items: center;
-    }
-
-    .sobre-texto h2 {
-      font-size: 2.2rem;
-      margin-bottom: 20px;
-    }
-
-    .sobre-texto p {
-      color: var(--cinza);
-      margin-bottom: 16px;
-      font-size: 1.05rem;
-    }
-
-    .sobre-texto .destaque {
-      color: var(--azul-neon);
-      font-weight: 600;
-    }
-
-    /* ===== CTA FINAL ===== */
-    .cta-final {
-      padding: 100px 5%;
-      text-align: center;
-      background: radial-gradient(ellipse at center, rgba(123,44,191,0.3) 0%, transparent 70%);
-    }
-
-    .cta-final h2 {
-      font-size: 2.6rem;
-      margin-bottom: 20px;
-    }
-
-    .cta-final p {
-      color: var(--cinza);
-      font-size: 1.2rem;
-      margin-bottom: 40px;
-      max-width: 550px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* ===== FOOTER ===== */
-    footer {
-      padding: 50px 5%;
-      background: #0a001a;
-      border-top: 1px solid rgba(123,44,191,0.2);
-      text-align: center;
-    }
-
-    footer p {
-      color: var(--cinza);
-      font-size: 0.95rem;
-    }
-
-    footer a {
-      color: var(--azul-neon);
-      text-decoration: none;
-    }
-
-    /* ===== RESPONSIVO ===== */
-    @media (max-width: 768px) {
-      nav {
-        display: none;
-      }
-
-      .sobre-content {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding-top: 140px;
-      }
+    .gabriel-options button:hover {
+      border-color: var(--accent); color: var(--accent);
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- HEADER -->
   <header>
-    <div class="logo">Família Presente</div>
-    <nav>
-      <a href="#metodo">Método</a>
-      <a href="#assuntos">Assuntos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#faq">FAQ</a>
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Família Presente — página inicial">
+        Família <span>Presente</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Menu principal">
+        <ul>
+          <li><a href="#por-onde-comeco">Por onde começo?</a></li>
+          <li><a href="#leis">Leis e fontes</a></li>
+          <li><a href="#roteiros">Roteiros práticos</a></li>
+          <li><a href="#canais">Canais de ajuda</a></li>
+          <li><a href="#campanha">Campanha</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+      <div class="header-controls">
+        <button class="btn-icon" id="btnTexto" aria-pressed="false" aria-label="Aumentar tamanho do texto">Aa Texto</button>
+        <button class="btn-icon" id="btnContraste" aria-pressed="false" aria-label="Ativar alto contraste">Contraste</button>
+        <button class="btn-menu" id="btnMenu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu de navegação">☰</button>
+      </div>
+    </div>
+    <nav class="nav-mobile" id="menu-mobile" aria-label="Menu mobile">
+      <ul>
+        <li><a href="#por-onde-comeco">Por onde começo?</a></li>
+        <li><a href="#leis">Leis e fontes</a></li>
+        <li><a href="#roteiros">Roteiros práticos</a></li>
+        <li><a href="#canais">Canais de ajuda</a></li>
+        <li><a href="#campanha">Campanha</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+      </ul>
     </nav>
-    <a href="#assuntos" class="btn-header">Começar agora</a>
   </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-content">
-      <div class="hero-tag">Lagoa Santa • MG • Brasil</div>
-      <h1>Sua família<br><span>não está sozinha</span></h1>
-      <p>Informação clara e acolhedora para transformar direitos em caminhos possíveis. Sem juridiquês. Sem promessas vazias.</p>
-      <div class="hero-buttons">
-        <a href="#assuntos" class="btn-primary">Por onde começo?</a>
-        <a href="#metodo" class="btn-secondary">Conhecer o método</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- MÉTODO -->
-  <section class="metodo" id="metodo">
-    <div class="section-header">
-      <h2>Três perguntas.<br>Um próximo passo.</h2>
-      <p>Um método simples criado por quem vive a realidade das famílias atípicas.</p>
-    </div>
-
-    <div class="metodo-grid">
-      <div class="metodo-card">
-        <div class="numero">01</div>
-        <h3>O que está acontecendo?</h3>
-        <p>Identifique a necessidade, organize os fatos e defina prioridades com clareza.</p>
-      </div>
-      <div class="metodo-card">
-        <div class="numero">02</div>
-        <h3>Onde buscar solução?</h3>
-        <p>Encontre o órgão certo: escola, UBS, CRAS, INSS ou canais de denúncia.</p>
-      </div>
-      <div class="metodo-card">
-        <div class="numero">03</div>
-        <h3>Como formalizar?</h3>
-        <p>Organize documentos, registre o pedido e acompanhe pelos canais oficiais.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ASSUNTOS -->
-  <section class="assuntos" id="assuntos">
-    <div class="section-header">
-      <h2>Do que você precisa hoje?</h2>
-      <p>Escolha o assunto. O roteiro aparece sem cadastro e sem guardar seus dados.</p>
-    </div>
-
-    <div class="assuntos-grid">
-      <a href="#" class="assunto-card">
-        <div class="icone">🏫</div>
-        <h3>Escola</h3>
-        <p>Matrícula, inclusão e adaptações</p>
-      </a>
-      <a href="#" class="assunto-card">
-        <div class="icone">💰</div>
-        <h3>BPC / Benefícios</h3>
-        <p>Como solicitar e recorrer</p>
-      </a>
-      <a href="#" class="assunto-card">
-        <div class="icone">🏥</div>
-        <h3>Saúde</h3>
-        <p>SUS, terapias e equipamentos</p>
-      </a>
-      <a href="#" class="assunto-card">
-        <div class="icone">🚌</div>
-        <h3>Transporte</h3>
-        <p>Passe livre e direitos</p>
-      </a>
-      <a href="#" class="assunto-card">
-        <div class="icone">🛡️</div>
-        <h3>Denúncia</h3>
-        <p>Quando direitos são violados</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- SOBRE -->
-  <section class="sobre" id="sobre">
-    <div class="sobre-content">
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="hero-titulo">
       <div>
-        <h2>Olá, eu sou<br>Tamires Moreira</h2>
+        <h1 id="hero-titulo">Sua família<br><em>não está sozinha.</em></h1>
+        <p class="hero-lead">
+          Informação clara para transformar direitos em caminhos possíveis.
+          Sem juridiquês e sem prometer resultados.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#por-onde-comeco">Encontrar meu caminho</a>
+          <a class="btn btn-secondary" href="#leis">Conhecer as leis</a>
+        </div>
       </div>
-      <div class="sobre-texto">
-        <p>Minha história com a inclusão não começou em um curso. Começou dentro de casa, como mãe de uma criança com paralisia cerebral.</p>
-        <p>O <span class="destaque">Família Presente</span> nasceu da necessidade real de transformar direitos que existem no papel em caminhos possíveis no dia a dia.</p>
-        <p>Aqui você encontra orientação clara, fontes oficiais e um método simples — sem juridiquês e sem prometer o que não podemos garantir.</p>
+      <div class="hero-card">
+        <img src="img/direitos-familia.jpg" width="600" height="800" alt="Mulher sorridente com guarda-chuva colorido ao lado de uma criança em cadeira de rodas motorizada. Texto: Seus Direitos de Família sem juridiquês.">
+        <div class="hero-card-body">
+          <strong>Projeto Família Presente</strong>
+          <p>Lagoa Santa, MG</p>
+          <p>Acolhimento e orientação prática para famílias de pessoas com deficiência. Do papel para a prática.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA FINAL -->
-  <section class="cta-final">
-    <h2>A família não precisa<br>decorar todas as leis.</h2>
-    <p>Precisa identificar a demanda, encontrar o caminho certo e documentar sua busca por direitos.</p>
-    <a href="#assuntos" class="btn-primary">Começar agora</a>
-  </section>
+    <section id="por-onde-comeco" aria-labelledby="comeco-titulo">
+      <h2 id="comeco-titulo">Por onde começo?</h2>
+      <p class="lead">Escolha a situação mais próxima da sua. O objetivo é organizar os próximos passos com clareza.</p>
+      <div class="cards three">
+        <article class="card">
+          <h3>1. O que está acontecendo?</h3>
+          <p>Identifique a necessidade, organize os fatos e reconheça as barreiras. Relacione a situação aos direitos existentes.</p>
+        </article>
+        <article class="card">
+          <h3>2. Onde buscar solução?</h3>
+          <p>Mapeie escolas, unidades de saúde, assistência social, conselhos, ouvidorias e órgãos competentes.</p>
+        </article>
+        <article class="card">
+          <h3>3. Como formalizar e acompanhar?</h3>
+          <p>Organize pedidos, reúna documentos, guarde comprovantes, acompanhe prazos e use os canais oficiais.</p>
+        </article>
+      </div>
+    </section>
 
-  <!-- FOOTER -->
+    <section id="leis" aria-labelledby="leis-titulo">
+      <h2 id="leis-titulo">Direitos e Leis que protegem sua família</h2>
+      <p class="lead">Resumos em linguagem simples. Não substituem a leitura da lei oficial nem orientação jurídica individual.</p>
+
+      <article class="lei">
+        <h3>Lei Brasileira de Inclusão (LBI)</h3>
+        <p class="lei-num">Lei nº 13.146/2015</p>
+        <p>É a principal lei brasileira sobre os direitos das pessoas com deficiência.</p>
+        <p>Ela garante:</p>
+        <ul>
+          <li>Igualdade de oportunidades</li>
+          <li>Acessibilidade</li>
+          <li>Educação inclusiva</li>
+          <li>Saúde e reabilitação</li>
+          <li>Trabalho e vida independente</li>
+          <li>Participação na sociedade</li>
+        </ul>
+        <p>A LBI é a base legal mais importante para a maioria das solicitações do dia a dia (escola, saúde, benefícios, transporte etc.).</p>
+        <p><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">Ler a LBI na íntegra <span class="sr-only">(abre em nova aba)</span></a></p>
+      </article>
+
+      <article class="lei">
+        <h3>Lei Berenice Piana</h3>
+        <p class="lei-num">Lei nº 12.764/2012</p>
+        <p>É a lei que criou a Política Nacional de Proteção dos Direitos da Pessoa com Transtorno do Espectro Autista (TEA).</p>
+        <div class="destaque">
+          Ponto principal: a pessoa com autismo é considerada pessoa com deficiência para todos os efeitos legais.
+        </div>
+        <p>Isso significa que todos os direitos já garantidos às pessoas com deficiência no Brasil também valem para quem tem TEA.</p>
+        <p><strong>O que a lei garante na prática:</strong></p>
+        <ul>
+          <li>Diagnóstico precoce</li>
+          <li>Atendimento de saúde completo e multiprofissional</li>
+          <li>Educação inclusiva em escola comum, com o apoio necessário</li>
+          <li>Proteção contra discriminação, abuso ou exploração</li>
+          <li>Acesso ao trabalho e à profissionalização</li>
+          <li>Acesso à assistência social e à previdência</li>
+        </ul>
+        <p><strong>Direitos importantes no dia a dia:</strong></p>
+        <ul>
+          <li>A escola não pode recusar a matrícula por causa do autismo</li>
+          <li>Direito a profissional de apoio escolar quando for necessário</li>
+          <li>Prioridade de atendimento em serviços públicos e privados</li>
+          <li>Possibilidade de emitir a CIPTEA (Carteira de Identificação da Pessoa com Transtorno do Espectro Autista)</li>
+        </ul>
+        <p><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" target="_blank" rel="noopener noreferrer">Ler a lei completa <span class="sr-only">(abre em nova aba)</span></a></p>
+      </article>
+
+      <article class="lei">
+        <h3>Estatuto da Criança e do Adolescente (ECA)</h3>
+        <p class="lei-num">Lei nº 8.069/1990</p>
+        <p>É a principal lei brasileira que protege os direitos de todas as crianças e adolescentes (de 0 a 18 anos incompletos).</p>
+        <p>O ECA garante direito à vida e saúde, educação, liberdade, respeito, dignidade, convivência familiar e proteção contra negligência, discriminação, exploração e violência.</p>
+        <p><strong>Para as famílias atípicas, o ECA é especialmente importante porque:</strong></p>
+        <ul>
+          <li>Garante prioridade absoluta no atendimento</li>
+          <li>Protege o direito à educação inclusiva</li>
+          <li>Assegura atendimento de saúde adequado às necessidades da criança</li>
+          <li>Impede discriminação por causa da deficiência</li>
+          <li>Dá base legal para denunciar violações de direitos</li>
+        </ul>
+        <p>Quando a criança tem deficiência, o ECA se soma à Lei Berenice Piana e à Lei Brasileira de Inclusão.</p>
+        <p><a href="https://www.planalto.gov.br/ccivil_03/leis/l8069.htm" target="_blank" rel="noopener noreferrer">Ler o ECA completo <span class="sr-only">(abre em nova aba)</span></a></p>
+      </article>
+
+      <article class="lei">
+        <h3>Convenção sobre os Direitos das Pessoas com Deficiência</h3>
+        <p class="lei-num">Decreto nº 6.949/2009</p>
+        <p>É o principal tratado internacional sobre os direitos das pessoas com deficiência. O Brasil adotou essa Convenção e ela tem força de lei no país.</p>
+        <p>Ela garante dignidade, autonomia, participação e acesso a educação, saúde, trabalho e vida independente.</p>
+        <p><a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6949.htm" target="_blank" rel="noopener noreferrer">Acessar fonte oficial <span class="sr-only">(abre em nova aba)</span></a></p>
+      </article>
+
+      <article class="lei">
+        <h3>Convenção sobre os Direitos da Criança</h3>
+        <p class="lei-num">Decreto nº 99.710/1990</p>
+        <p>Essa Convenção protege todas as crianças. O artigo 23 fala especificamente das crianças com deficiência.</p>
+        <p>Ele garante que a criança tenha dignidade, possa participar da vida em sociedade e receba o apoio necessário para estudar, ter saúde e se desenvolver.</p>
+        <p><a href="https://www.planalto.gov.br/ccivil_03/decreto/1990-1994/d99710.htm" target="_blank" rel="noopener noreferrer">Acessar fonte oficial <span class="sr-only">(abre em nova aba)</span></a></p>
+      </article>
+
+      <div class="aviso" role="note">
+        <strong>Importante:</strong> Este conteúdo é educativo e informativo. Não substitui o texto oficial da lei nem uma orientação jurídica, médica ou psicológica individualizada. Sempre verifique a vigência e o texto completo na fonte oficial.
+      </div>
+    </section>
+
+    <section id="roteiros" aria-labelledby="roteiros-titulo">
+      <h2 id="roteiros-titulo">Roteiros práticos</h2>
+      <p class="lead">Caminhos objetivos para situações comuns. Use como ponto de partida e adapte à sua realidade.</p>
+
+      <article class="roteiro">
+        <h3>A escola não está oferecendo o apoio necessário</h3>
+        <ol>
+          <li>Organize por escrito o que está acontecendo (datas, nomes, o que foi pedido e o que foi respondido).</li>
+          <li>Peça reunião com a equipe da escola e registre o combinado.</li>
+          <li>Solicite formalmente o Atendimento Educacional Especializado (AEE) e, se necessário, profissional de apoio.</li>
+          <li>Guarde protocolos, e-mails e atas.</li>
+          <li>Se não houver resposta ou houver negativa, procure a Secretaria de Educação do município e a Ouvidoria.</li>
+        </ol>
+      </article>
+
+      <article class="roteiro">
+        <h3>Meu pedido foi negado ou não teve resposta</h3>
+        <ol>
+          <li>Guarde a negativa por escrito (ou registre que não houve resposta e a data).</li>
+          <li>Reúna documentos que comprovem a necessidade (laudos, relatórios, receitas).</li>
+          <li>Faça novo pedido de forma clara, citando a lei quando possível (LBI, Lei Berenice Piana, ECA).</li>
+          <li>Protocolize e peça número de protocolo.</li>
+          <li>Acompanhe o prazo. Se necessário, use Ouvidoria, Ministério Público ou Defensoria Pública.</li>
+        </ol>
+      </article>
+
+      <article class="roteiro">
+        <h3>Preciso entender uma barreira de acesso</h3>
+        <ol>
+          <li>Descreva a barreira com objetividade (o que impede o acesso e em qual serviço).</li>
+          <li>Verifique se existe canal de ouvidoria ou formulário de reclamação daquele órgão.</li>
+          <li>Registre a solicitação de adequação ou de atendimento prioritário.</li>
+          <li>Guarde comprovantes.</li>
+          <li>Se a barreira continuar, busque orientação na rede de proteção (Conselho Tutelar, CMDPD, Ministério Público).</li>
+        </ol>
+      </article>
+
+      <article class="roteiro">
+        <h3>Como organizar uma solicitação ou pedido formal</h3>
+        <ol>
+          <li>Identifique claramente o que você está pedindo.</li>
+          <li>Informe os dados da pessoa e o vínculo familiar.</li>
+          <li>Relate os fatos em ordem cronológica e objetiva.</li>
+          <li>Anexe só o necessário (laudos, documentos pessoais, comprovantes).</li>
+          <li>Peça resposta por escrito e número de protocolo.</li>
+          <li>Acompanhe o prazo e guarde tudo.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section id="canais" aria-labelledby="canais-titulo">
+      <h2 id="canais-titulo">Canais de ajuda</h2>
+      <p class="lead">Canais nacionais importantes. Em situação de risco imediato, ligue para o serviço de emergência adequado.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>CVV — Apoio emocional</h3>
+          <p class="canal-num">188</p>
+          <p>Apoio emocional gratuito e sigiloso, 24 horas. Não é serviço de emergência.</p>
+        </article>
+        <article class="card">
+          <h3>Disque Direitos Humanos</h3>
+          <p class="canal-num">100</p>
+          <p>Para denunciar violações de direitos humanos, inclusive contra pessoas com deficiência.</p>
+        </article>
+        <article class="card">
+          <h3>Ligue 180</h3>
+          <p class="canal-num">180</p>
+          <p>Central de Atendimento à Mulher. Também orienta sobre violência e direitos.</p>
+        </article>
+        <article class="card">
+          <h3>Emergência</h3>
+          <p class="canal-num">192 · 190 · 193</p>
+          <p>SAMU 192 · Polícia 190 · Bombeiros 193. Use em situações de risco imediato à vida.</p>
+        </article>
+      </div>
+      <p class="lead" style="margin-top:1.8rem;margin-bottom:0">
+        No município, procure também: Secretaria de Educação, Secretaria de Saúde, CRAS, CREAS, Conselho Municipal dos Direitos da Pessoa com Deficiência e Ouvidoria Municipal.
+      </p>
+    </section>
+
+    <section id="campanha" aria-labelledby="campanha-titulo">
+      <h2 id="campanha-titulo">Inclusão que se vê</h2>
+      <p class="lead">Imagens do projeto que reforçam a mensagem de acolhimento, direitos e pertencimento.</p>
+      <div class="visual-grid">
+        <figure class="visual-card">
+          <img src="img/referencia-para-quem.jpg" width="600" height="800" alt="Menino negro sorridente usando andador amarelo e azul, com a camiseta escrita EU EXISTO. Texto grande: Referência para quem? Ao fundo crianças diversas e peças de quebra-cabeça coloridas.">
+          <figcaption>Referência para quem? Toda criança tem o direito de existir, participar e ser vista.</figcaption>
+        </figure>
+        <figure class="visual-card">
+          <img src="img/rede-apoio.jpg" width="600" height="900" alt="Mulher com guarda-chuva arco-íris e menino em cadeira de rodas motorizada. Textos: Projeto Família Presente. Inclusão sem juridiquês. Você tem direito à rede de apoio.">
+          <figcaption>Você tem direito à rede de apoio. Informação clara, sem juridiquês.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="sobre" aria-labelledby="sobre-titulo">
+      <h2 id="sobre-titulo">Sobre o projeto</h2>
+      <p class="lead">
+        O Família Presente acolhe e orienta famílias de pessoas com deficiência a identificar uma demanda,
+        encontrar fontes de apoio e organizar os próximos passos — sem juridiquês e sem prometer resultados.
+      </p>
+      <div class="cards three">
+        <article class="card">
+          <h3>Informação acessível</h3>
+          <p>Organizamos o caminho em linguagem simples e indicamos as fontes oficiais sempre que possível.</p>
+        </article>
+        <article class="card">
+          <h3>Sem promessa de resultado</h3>
+          <p>A família recebe orientação para se organizar. Cada órgão ou profissional decide dentro de suas responsabilidades.</p>
+        </article>
+        <article class="card">
+          <h3>Privacidade</h3>
+          <p>Não pedimos nomes, CPF, laudos ou imagens identificáveis. Nenhum dado pessoal é exigido neste site.</p>
+        </article>
+      </div>
+      <div class="aviso" role="note" style="margin-top:2rem">
+        <strong>Compromisso:</strong> O conteúdo é educativo e informativo. Não substitui orientação jurídica, médica ou psicológica individualizada.
+        O site não recebe denúncias, não é serviço de emergência e não registra protocolos.
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <p>© 2025 Família Presente — Lagoa Santa, MG</p>
-    <p style="margin-top: 8px; font-size: 0.85rem;">
-      Conteúdo educativo. Não substitui orientação jurídica, médica ou psicológica.
-    </p>
+    <p><strong>Família Presente</strong> — Do papel para a prática</p>
+    <p style="margin-top:0.45rem">Lagoa Santa, MG · Conteúdo educativo</p>
+    <div class="footer-links">
+      <a href="#por-onde-comeco">Por onde começo?</a>
+      <a href="#leis">Leis e fontes</a>
+      <a href="#roteiros">Roteiros</a>
+      <a href="#canais">Canais</a>
+      <a href="https://www.planalto.gov.br" target="_blank" rel="noopener noreferrer">Fontes oficiais <span class="sr-only">(abre em nova aba)</span></a>
+    </div>
   </footer>
 
+  <script>
+    const btnTexto = document.getElementById('btnTexto');
+    btnTexto.addEventListener('click', () => {
+      const ativo = document.body.classList.toggle('texto-maior');
+      btnTexto.setAttribute('aria-pressed', ativo);
+      btnTexto.textContent = ativo ? 'Aa Normal' : 'Aa Texto';
+      btnTexto.setAttribute('aria-label', ativo ? 'Voltar ao tamanho normal do texto' : 'Aumentar tamanho do texto');
+    });
+
+    const btnContraste = document.getElementById('btnContraste');
+    btnContraste.addEventListener('click', () => {
+      const ativo = document.body.classList.toggle('alto-contraste');
+      btnContraste.setAttribute('aria-pressed', ativo);
+      btnContraste.setAttribute('aria-label', ativo ? 'Desativar alto contraste' : 'Ativar alto contraste');
+    });
+
+    const btnMenu = document.getElementById('btnMenu');
+    const menuMobile = document.getElementById('menu-mobile');
+    btnMenu.addEventListener('click', () => {
+      const aberto = menuMobile.classList.toggle('open');
+      btnMenu.setAttribute('aria-expanded', aberto);
+      btnMenu.setAttribute('aria-label', aberto ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+      btnMenu.textContent = aberto ? '✕' : '☰';
+    });
+
+    menuMobile.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuMobile.classList.remove('open');
+        btnMenu.setAttribute('aria-expanded', 'false');
+        btnMenu.setAttribute('aria-label', 'Abrir menu de navegação');
+        btnMenu.textContent = '☰';
+      });
+    });
+
+    // ===== Assistente Gabriel =====
+    const gabrielBtn = document.getElementById('gabrielBtn');
+    const gabrielPanel = document.getElementById('gabrielPanel');
+    const gabrielClose = document.getElementById('gabrielClose');
+    const gabrielMessages = document.getElementById('gabrielMessages');
+    const gabrielOptions = document.getElementById('gabrielOptions');
+
+    const respostas = {
+      escola: "A escola não pode recusar a matrícula por causa do autismo ou deficiência. Você tem direito a educação inclusiva e, quando necessário, a profissional de apoio. Comece pedindo reunião por escrito e solicitando o AEE. Veja o roteiro completo na seção Roteiros práticos.",
+      leis: "As principais leis são: Lei Brasileira de Inclusão (LBI 13.146/2015), Lei Berenice Piana (12.764/2012) para autismo, e o ECA para crianças e adolescentes. Todas estão explicadas em linguagem simples na seção Leis e fontes.",
+      bpc: "O BPC é um benefício assistencial. Para saber se tem direito, procure o CRAS do seu município ou o INSS. É importante ter o CadÚnico atualizado e laudos que comprovem a deficiência e a renda.",
+      negativa: "Guarde a negativa por escrito. Reúna laudos e documentos, faça novo pedido citando a lei e peça número de protocolo. Se não resolver, use Ouvidoria, Defensoria ou Ministério Público. Tem um roteiro pronto na seção Roteiros práticos.",
+      canais: "Canais importantes: CVV 188 (apoio emocional), Disque 100 (direitos humanos), Ligue 180, e em emergência 192 / 190 / 193. No município procure CRAS, CREAS, Secretaria de Educação e Ouvidoria.",
+      ciptea: "A CIPTEA é a Carteira de Identificação da Pessoa com Transtorno do Espectro Autista. Ela facilita a identificação e o acesso a direitos. Procure a Secretaria de Saúde ou o órgão responsável no seu município para emitir."
+    };
+
+    function addMsg(text, type) {
+      const div = document.createElement('div');
+      div.className = 'msg msg-' + type;
+      div.textContent = text;
+      gabrielMessages.appendChild(div);
+      gabrielMessages.scrollTop = gabrielMessages.scrollHeight;
+    }
+
+    function responder(chave, label) {
+      addMsg(label, 'user');
+      setTimeout(() => {
+        addMsg(respostas[chave] || "Não entendi bem. Escolha uma das opções abaixo ou navegue pelas seções do site.", 'bot');
+      }, 400);
+    }
+
+    gabrielBtn.addEventListener('click', () => {
+      const aberto = gabrielPanel.classList.toggle('open');
+      gabrielBtn.setAttribute('aria-expanded', aberto);
+      if (aberto && gabrielMessages.children.length === 0) {
+        addMsg("Oi! Eu sou o Gabriel 👋 Posso te ajudar com dúvidas sobre direitos, escola, leis e canais de ajuda. Escolha um assunto:", 'bot');
+      }
+    });
+
+    gabrielClose.addEventListener('click', () => {
+      gabrielPanel.classList.remove('open');
+      gabrielBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    gabrielOptions.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        responder(e.target.dataset.key, e.target.textContent);
+      }
+    });
+  </script>
+
+  <!-- Assistente Gabriel -->
+  <button class="gabriel-btn" id="gabrielBtn" aria-expanded="false" aria-controls="gabrielPanel" aria-label="Abrir assistente Gabriel para tirar dúvidas">
+    <img src="img/gabriel-avatar.jpg" alt="" width="68" height="68">
+    <span class="badge" aria-hidden="true">?</span>
+  </button>
+
+  <div class="gabriel-panel" id="gabrielPanel" role="dialog" aria-label="Chat com o assistente Gabriel">
+    <div class="gabriel-header">
+      <img src="img/gabriel-avatar.jpg" alt="" width="42" height="42">
+      <div>
+        <strong>Gabriel</strong>
+        <span>Assistente Família Presente</span>
+      </div>
+      <button class="gabriel-close" id="gabrielClose" aria-label="Fechar chat">×</button>
+    </div>
+    <div class="gabriel-messages" id="gabrielMessages" aria-live="polite"></div>
+    <div class="gabriel-options" id="gabrielOptions">
+      <button type="button" data-key="escola">Direitos na escola</button>
+      <button type="button" data-key="leis">Quais leis me protegem?</button>
+      <button type="button" data-key="negativa">Meu pedido foi negado</button>
+      <button type="button" data-key="canais">Canais de ajuda</button>
+      <button type="button" data-key="ciptea">O que é CIPTEA?</button>
+      <button type="button" data-key="bpc">Sobre o BPC</button>
+    </div>
+  </div>
 </body>
 </html>
